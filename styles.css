@@ -14,6 +14,21 @@
   --radius: 10px;
 }
 
+[data-theme="dark"] {
+  --bg: #111822;
+  --surface: #182230;
+  --border: #2c3b4f;
+  --text: #e2e8f0;
+  --heading: #f1f5f9;
+  --muted: #9fb0c4;
+  --primary: #4e8eb8;
+  --primary-hover: #64a3cc;
+  --primary-soft: #213447;
+  --primary-text: #0d1620;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --backdrop: rgba(5, 10, 18, 0.7);
+}
+
 *,
 *::before,
 *::after {
@@ -100,6 +115,33 @@ p {
   align-items: center;
   gap: 20px;
   order: 1;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.theme-icon {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .site-nav a {
@@ -624,6 +666,15 @@ p {
 }
 
 @media (max-width: 640px) {
+  .theme-label {
+    display: none;
+  }
+
+  .theme-toggle {
+    padding: 0 10px;
+    height: 40px;
+  }
+
   .menu-toggle {
     display: flex;
   }
@@ -684,7 +735,8 @@ p {
 
 /* Печать */
 @media print {
-  :root {
+  :root,
+  [data-theme="dark"] {
     --bg: #ffffff;
     --surface: #ffffff;
     --border: #cbd5e1;
