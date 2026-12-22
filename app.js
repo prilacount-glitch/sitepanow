@@ -1,3 +1,11 @@
+// Всегда открывать страницу с самого верха при перезагрузке (если нет #якоря)
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+if (!window.location.hash) {
+  window.scrollTo(0, 0);
+}
+
 // Переключатель светлой / тёмной темы
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
